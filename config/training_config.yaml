@@ -1,0 +1,62 @@
+# config/training_config.yaml
+# Training hyperparameters for wall detection model
+
+model:
+  type: "corner_based_cnn"
+  input_size: [512, 512]
+  max_corners: 100
+
+# Image Processing Parameters
+image_processing:
+  edge_threshold_low: 50
+  edge_threshold_high: 150
+  line_threshold: 100
+  min_line_length: 30
+  max_line_gap: 10
+  
+  # Corner Detection
+  corner_quality_level: 0.01
+  corner_min_distance: 10
+  harris_k: 0.04
+
+# Training Hyperparameters
+training:
+  batch_size: 8
+  learning_rate: 0.0001
+  epochs: 50
+  early_stopping_patience: 20
+  weight_decay: 0.0001
+  gradient_clip_norm: 1.0
+  
+  # Loss weights
+  corner_weight: 2.0
+  classification_weight: 1.0
+  regression_weight: 1.0
+
+# Data Augmentation
+augmentation:
+  enabled: true
+  rotation_range: 5        # Very small for architectural drawings
+  brightness_range: 0.2
+  contrast_range: 0.2
+  blur_probability: 0.1
+  random_rotate_90: 0.2
+
+# Validation
+validation:
+  split_ratio: 0.2
+  random_seed: 42
+
+# Output
+output:
+  model_save_path: "checkpoints/"
+  log_path: "logs/"
+  visualization_path: "outputs/visualizations/"
+  json_output_path: "outputs/json/"
+
+# Wall Classes
+wall_classes:
+  no_wall: 0
+  interior_wall: 1
+  exterior_wall: 2
+  wall_with_opening: 3
